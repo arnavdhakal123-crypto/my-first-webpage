@@ -3,83 +3,232 @@
 <head>
 <meta charset="UTF-8">
 <title>Hello!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --paper: #FBF7F0;
+    --ink: #2B2A28;
+    --coral: #E8633A;
+    --coral-soft: #F4B79F;
+    --sage: #8FA888;
+    --card-shadow: rgba(43, 42, 40, 0.10);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
   body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f8;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(143, 168, 136, 0.16) 0, transparent 40%),
+      radial-gradient(circle at 88% 82%, rgba(232, 99, 58, 0.12) 0, transparent 42%);
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    margin: 0;
+    font-family: 'Nunito Sans', Arial, sans-serif;
+    color: var(--ink);
+    padding: 24px;
   }
-  .box {
+
+  .card {
     background: #fff;
-    padding: 30px 40px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    text-align: center;
-    width: 300px;
-  }
-  h1 {
-    margin-top: 0;
-    font-size: 24px;
-  }
-  input {
+    border-radius: 24px;
+    padding: 48px 44px 40px;
     width: 100%;
-    padding: 10px;
-    margin: 15px 0;
-    box-sizing: border-box;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 16px;
+    max-width: 380px;
+    box-shadow: 0 18px 40px var(--card-shadow);
+    text-align: center;
+    position: relative;
   }
+
+  .wave {
+    font-size: 34px;
+    display: inline-block;
+    transform-origin: 70% 70%;
+    animation: wave 2.4s ease-in-out infinite;
+  }
+
+  @keyframes wave {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    10% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    30% { transform: rotate(14deg); }
+    40% { transform: rotate(-4deg); }
+  }
+
+  h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    margin: 10px 0 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .sub {
+    font-size: 15px;
+    color: #75726c;
+    margin: 0 0 26px;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  input[type="text"] {
+    flex: 1;
+    padding: 13px 16px;
+    border: 2px solid #ECE6DC;
+    border-radius: 14px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 15px;
+    background: #FDFBF7;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  input[type="text"]:focus {
+    border-color: var(--coral);
+    box-shadow: 0 0 0 4px rgba(232, 99, 58, 0.12);
+  }
+
+  input[type="text"]::placeholder {
+    color: #b7b2a8;
+  }
+
   button {
-    padding: 10px 20px;
     border: none;
-    border-radius: 6px;
-    background: #4a90d9;
-    color: white;
-    font-size: 16px;
+    border-radius: 14px;
+    background: var(--coral);
+    color: #fff;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 0 20px;
     cursor: pointer;
+    transition: background 0.18s ease, transform 0.12s ease;
   }
+
   button:hover {
-    background: #357abd;
+    background: #d4552f;
   }
-  #response {
-    margin-top: 15px;
-    font-size: 18px;
-    color: #333;
-    min-height: 24px;
+
+  button:active {
+    transform: scale(0.96);
+  }
+
+  .response-wrap {
+    min-height: 64px;
+    margin-top: 18px;
+  }
+
+  .bubble {
+    display: inline-block;
+    background: #F4EFE4;
+    border-radius: 16px;
+    padding: 12px 18px;
+    font-size: 15px;
+    line-height: 1.4;
+    max-width: 100%;
+    word-wrap: break-word;
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+    animation: pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .bubble.calm {
+    background: #EAEFE7;
+    border: 1px solid rgba(143, 168, 136, 0.3);
+  }
+
+  .bubble.bright {
+    background: #FCEAE1;
+    border: 1px solid rgba(232, 99, 58, 0.25);
+  }
+
+  @keyframes pop {
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .you-said {
+    font-weight: 700;
+    color: var(--coral);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--coral);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wave, .bubble {
+      animation: none !important;
+    }
+    .bubble {
+      opacity: 1;
+      transform: none;
+    }
   }
 </style>
 </head>
 <body>
 
-<div class="box">
+<div class="card">
+  <span class="wave">👋</span>
   <h1>Hello! How are you?</h1>
-  <input type="text" id="userInput" placeholder="Type your answer...">
-  <br>
-  <button onclick="showResponse()">Submit</button>
-  <div id="response"></div>
+  <p class="sub">Type your answer below.</p>
+
+  <div class="input-row">
+    <input type="text" id="userInput" placeholder="I'm doing..." autocomplete="off">
+    <button onclick="showResponse()">Send</button>
+  </div>
+
+  <div class="response-wrap" id="response"></div>
 </div>
 
 <script>
-  function showResponse() {
-    const text = document.getElementById("userInput").value;
-    const responseDiv = document.getElementById("response");
-    if (text.trim() === "") {
-      responseDiv.textContent = "Please type something!";
-    } else {
-      responseDiv.textContent = "You said: " + text;
-    }
+  const input = document.getElementById("userInput");
+  const responseWrap = document.getElementById("response");
+
+  const calmWords = ["tired", "okay", "ok", "fine", "meh", "sleepy", "stressed", "bored"];
+  const brightWords = ["great", "good", "awesome", "happy", "excited", "amazing", "fantastic", "wonderful"];
+
+  function moodClass(text) {
+    const lower = text.toLowerCase();
+    if (brightWords.some(w => lower.includes(w))) return "bright";
+    if (calmWords.some(w => lower.includes(w))) return "calm";
+    return "";
   }
 
-  // Allow pressing Enter to submit
-  document.getElementById("userInput").addEventListener("keypress", function(e) {
-    if (e.key === "Enter") {
-      showResponse();
+  function showResponse() {
+    const text = input.value.trim();
+    responseWrap.innerHTML = "";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble " + (text ? moodClass(text) : "");
+
+    if (!text) {
+      bubble.textContent = "Type something first! 🙂";
+    } else {
+      bubble.innerHTML = '<span class="you-said">You said:</span> ' + text.replace(/</g, "&lt;");
     }
+
+    responseWrap.appendChild(bubble);
+    input.value = "";
+    input.focus();
+  }
+
+  input.addEventListener("keypress", function (e) {
+    if (e.key === "Enter") showResponse();
   });
 </script>
 
