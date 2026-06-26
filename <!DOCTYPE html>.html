@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hello!</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .box {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 300px;
+  }
+  h1 {
+    margin-top: 0;
+    font-size: 24px;
+  }
+  input {
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #4a90d9;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #357abd;
+  }
+  #response {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #333;
+    min-height: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Hello! How are you?</h1>
+  <input type="text" id="userInput" placeholder="Type your answer...">
+  <br>
+  <button onclick="showResponse()">Submit</button>
+  <div id="response"></div>
+</div>
+
+<script>
+  function showResponse() {
+    const text = document.getElementById("userInput").value;
+    const responseDiv = document.getElementById("response");
+    if (text.trim() === "") {
+      responseDiv.textContent = "Please type something!";
+    } else {
+      responseDiv.textContent = "You said: " + text;
+    }
+  }
+
+  // Allow pressing Enter to submit
+  document.getElementById("userInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+      showResponse();
+    }
+  });
+</script>
+
+</body>
+</html>
